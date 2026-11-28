@@ -1,173 +1,46 @@
 <div align="center">
 
-<img src="docs/cover.png" alt="终焉回响" width="100%">
+<img src="docs/cover.png" alt="Echoes of the End" width="100%">
 
 # 终焉回响 · Echoes of the End
 
-**以理智与回响为核心的悬疑生存模组**
+A **psychological survival** mod for Minecraft **1.21.1** (Fabric), inspired by the Chinese web novel 《十日终焉》 (*Ten Days to the End*).
 
-Minecraft **1.21.1** &nbsp;·&nbsp; Fabric `0.19.5+` / NeoForge `21.1.265+` &nbsp;·&nbsp; 34 个回响 &nbsp;·&nbsp; 40 项成就
+34 Echoes · 40 Advancements · Single-player & multiplayer
 
 </div>
 
 ---
 
-## ⚠️ 关于署名（请先读这一段）
+## What it is
 
-本项目以 **MIT 协议**开源。这意味着你可以：
+Not a power fantasy. This is **survival under a sanity meter**: every ability you gain is paid for, second by second, out of your own mind.
 
-- ✅ 自由下载、游玩、放进任何整合包
-- ✅ 阅读、复制、修改全部源码
-- ✅ 二次分发，包括 **闭源** 的修改版
-- ✅ 用于商业整合包
+You carry a pool of **Sanity** (max 1000). Turning on an **Echo** grants a unique active skill, but every active Echo drains sanity as long as it runs. Sanity regenerates out of combat — barely at all while any Echo is still on. Drop low and the screen starts to rot. Drop below the floor and you die, taking every Echo with you.
 
-**唯一必须遵守的条件**：
+## Core loop
 
-> 任何再分发（原版或改过的版本、整合包内置），都必须保留原作者署名 **「终焉回响 / Shirizhongyan」**，并注明来源仓库地址。
+- **Sanity** — +8 / 2s with no Echo active, only +2 / 2s while one is on. At ≤100 you can no longer open new Echoes; at ≤-50 you die and lose everything.
+- **34 Echoes** — all sustained, all cost sanity, each with its own active skill. `I` opens the Echo wheel, `C` the skill wheel, `Z` casts. Up to 5 active at once, and some pairs are mutually exclusive — you have to choose.
+- **Echo Eyes** — dropped by hostile mobs. Eat one to unlock its Echo. You can also **feed them to mobs**, granting those mobs the same powers. They will use them against you.
+- **Grafting & the Madman** — stack Echoes onto one body, or gamble on temporary ones that vanish on death. Grafted mobs turn hostile toward you.
+- **Sacrifice** — tear an Echo out of your own wheel for an emergency boost, paying in health and creeping blindness.
+- **Bell of Echoes** — a world structure that reveals everything currently echoing within 128 blocks. Including you.
 
-请不要把作者名字从 `fabric.mod.json`、`neoforge.mods.toml`、物品名和手册里抹掉。除此之外怎么玩都行。
+## Install
 
----
+Fabric Loader `0.19.5+`, Fabric API, Minecraft `1.21.1`. Drop the jar into `.minecraft/mods`. Client and server must run the same jar.
 
-## 简介
+Optional: Patchouli, for the in-game guide.
 
-玩家在疯狂边缘维持理智，靠「回响」换取能力。每个回响都是持续型的——开启后每秒消耗理智，换来一项专属主动技能。理智越低，画面侵蚀越重；理智见底时，你会死。
+## License & attribution
 
-模组的核心矛盾很简单：**想要更强的能力，就得离疯狂更近一步**。
+Released under **MIT**. Use it, modify it, redistribute it, ship it inside modpacks — **closed-source forks included**.
 
----
-
-## 玩法
-
-### 理智
-
-- 理智上限 **1000**，死亡后回满
-- 脱离战斗后每 2 秒回复：**没有回响生效回 8 点**，仍有回响生效只回 **2 点**
-- 受到伤害进入战斗，连续 3 秒不受伤才脱离
-- 理智 ≤ 100：无法开启新回响（仍可关闭）
-- 理智 ≤ -50：直接死亡并清空全部回响
-- 理智越低，画面侵蚀越重，打开任何界面（含暂停菜单与轮盘）都看得见
-
-### 回响与技能轮盘
-
-共 **34 个回响**，全部为持续型。每个回响都有专属主动技能：按 `C` 呼出技能轮盘，扇区按当前生效的回响动态生成，悬浮选中后按 `Z` 释放。
-
-- 回响按强度分档定价，理智不足无法开启
-- 同时最多生效 **5 个**（含嫁接、癫人）
-- 互斥关系：忘忧 ↔ 不灭，化形 ↔ 双生花，先到者占位
-- 轮盘内的删除按钮消耗 1 个不死图腾，可清空全部回响
-
-### 回响之眼
-
-- **通用眼球**：击杀敌对与中立生物 **10%** 掉落，每只最多 2 个；右键有 1/2 概率失败，成功则随机得到一枚专属眼球
-- **专属眼球**：右键食用即解锁对应回响，默认直接开启
-- **灵视**：开启后能看见周围生物携带的回响与名字
-- **攫取**：默认可攫取 2 次，死亡重置。没有嫁接时随机挖出轮盘里的一枚回响，代价是扣 6 点生命并推进半盲 / 全盲
-- **激发之眼**：理智上限 +50 并回复 50 点，本世最多 10 次（上限 1500）
-- 配套物品：花环（8 朵花合成）、纸剑、纸皇冠
-
-### 治愈
-
-专门用来擦屁股的回响：**16 格内的无敌意生物持续获得生命恢复 III**，同时缓慢修复攫取眼球造成的半盲，并回退攫取次数。开着它，你的眼睛还能捡回来。
-
-### 嫁接与癫人
-
-- 嫁接优先于癫人，最多 4 个
-- 嫁接池满后若癫人生效，眼球进入叠加池
-- 癫人期间吃眼球：已解锁的进叠加池，未解锁的作为临时回响，关闭或死亡时全部消散
-
-### 给生物注入回响
-
-手持任意回响之眼右键生物即可注入。生物没有理智，改用**次数**计算——每次被攻击触发回响消耗一次。
-
-- 同种眼球再次右键增加次数，不同眼球增加种类
-- 被攻击时所有回响同时触发，每种持续 10~15 秒，头顶显示名称与剩余时间
-- 自然生成的生物有 **10%** 概率自带随机回响，可携带池共 18 种
-- 周围生物会主动攻击带回响的生物
-- 非玩家生物杀死带回响的生物，会继承其剩余回响与次数
-- 带回响的生物死亡后 50% 概率掉落对应回响之眼
-
-### 世界生成：残响之钟
-
-主世界自然生成「残响之钟」结构：青铜钟体配一圈残响显示屏，能显示半径 **128 格**内所有生物与它们身上的回响。
-
----
-
-## 按键
-
-| 按键 | 功能 |
-| :--- | :--- |
-| `I` | 打开回响轮盘（查看 / 开关回响） |
-| `C` | 呼出 / 收起技能轮盘 |
-| `Z` | 释放技能轮盘中选中的技能（轮盘关闭时重复上次选中） |
-| `O` | 快速开关回响 |
-| `L` | 攫取眼球 |
-| `F9` | 恢复默认按键（冲突时用） |
-
-> 按键存在 `.minecraft/config/shirizhongyan-client.json`，可自行修改。
-> **注意**：NeoForge `2.9.52` 版的回响轮盘默认键仍是 `P`——`I` 是从 Fabric `2.9.68` 才改的，Neo 版还没跟上。
-
----
-
-## 安装
-
-1. 安装 **Fabric Loader 0.19.5+**（或 **NeoForge 21.1.265+**）
-2. 放入 **Fabric API**（仅 Fabric 版需要）
-3. 可选：放入 **Patchouli**，才能在游戏内翻阅《终焉回响·残页》手册
-4. 把 jar 丢进 `.minecraft/mods`，选择 **1.21.1** 启动
-5. 多人游戏要求服务端与客户端**同一个 jar、同一版本**
-
-> 版本装错会直接崩在启动阶段。Fabric 版和 NeoForge 版不通用，别混装。
-
----
-
-## 从源码构建
-
-需要 **JDK 21**。
-
-```bash
-./gradlew build --offline
-```
-
-产物在 `build/libs/shirizhongyan-<version>.jar`。
-
-> 注意：`gradle.properties` 里的 `org.gradle.java.home` 指向作者本机的 JDK 路径。克隆后请改成你自己的 JDK 21 路径，或删掉该行并设置 `JAVA_HOME`，否则会构建失败。
-
----
-
-## 版本对照
-
-| 平台 | 当前版本 | 状态 |
-| :--- | :--- | :--- |
-| Fabric 1.21.1 | `2.9.93` | 主线，功能最全、更新最快 |
-| NeoForge 1.21.1 | `2.9.52` | 跟进中，内容向 Fabric 对齐 |
-| Forge 1.20.1 | `2.0.x` | 已冻结，不再更新 |
-
----
-
-## 下载
-
-- **GitHub Releases**：本仓库右侧 Releases，附带每个版本的 jar 与更新日志
-- **Modrinth**：审核中
-- **CurseForge**：申请中
-
----
-
-## 反馈
-
-发现 bug 或平衡问题，欢迎开 [Issues](../../issues)，请带上：
-
-1. 版本号（如 `2.9.93`）与加载器（Fabric / NeoForge）
-2. 复现步骤
-3. 是否装了其它模组
-4. `logs/latest.log` 相关片段
+The one condition: keep the author credit **「终焉回响 / Shirizhongyan」** and link back to this repository.
 
 ---
 
 <div align="center">
-
-**终焉回响 · Shirizhongyan**
-
-本项目以 MIT 协议发布，再分发请保留原作者署名。
-
+<sub>终焉回响 · Shirizhongyan</sub>
 </div>
