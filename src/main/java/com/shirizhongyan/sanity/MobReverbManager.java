@@ -732,6 +732,22 @@ public class MobReverbManager {
 	}
 
 	/**
+	 * 干脆处决：<b>不经过 {@code hurt()}，也就不经过 ALLOW_DAMAGE</b>。
+	 *
+	 * <p>忘忧满债、贮能扣空时若调 {@code mob.kill()}，它内部是
+	 * {@code hurt(genericKill, MAX_VALUE)}，会再一次回到 ALLOW_DAMAGE 里重新算一遍忘忧：
+	 * 满债判定再次命中 → 再 kill → 再 hurt……递归几千层后
+	 * {@link StackOverflowError} 直接把服务器 tick 打崩。</p>
+	 *
+	 * <p>这里先清零血量、再走一遍正常死亡流程：掉落、成就、回响清理、爆燃引信都照常，
+	 * 只是不再回头问一句「这一下要不要免掉」。</p>
+	 */
+	private static void execute(LivingEntity mob) {
+		mob.setHealth(0.0f);
+		mob.die(mob.damageSources().genericKill());
+	}
+
+	/**
 	 * 忘忧（生物版）：这一击不扣血，只记进债务；累计满 50 点当场破功暴毙。
 	 *
 	 * <p>与玩家版是同一条线——玩家的忘忧是「免伤但 50 点就死」，
@@ -757,7 +773,12 @@ public class MobReverbManager {
 				sp.displayClientMessage(Component.literal(
 						"§7忘忧的债满了 §f50§7/50——它替你挡下的每一击，此刻一并讨还。"), true);
 			}
-			mob.kill();
+			// 与不灭同持：旧债再重也压不垮，锁在 1 点血（与玩家版「同持永不死」同一条规则）
+			if (isReverbActive(mob, "bu_mie")) {
+				mob.setHealth(1.0f);
+				return true;
+			}
+			execute(mob);
 			return true;
 		}
 		WANG_YOU_DEBT.put(id, debt);
@@ -788,7 +809,8 @@ public class MobReverbManager {
 		// 手动扣血不经过 hurt()，得自己补一个受击反馈，否则玩家会觉得「打了没反应」
 		mob.level().broadcastEntityEvent(mob, (byte) 2);
 		if (mob.getHealth() <= 0.0f) {
-			mob.kill();
+			// 同样不能 kill()：那一击会重新进入伤害事件，可能被嫁祸转走、被打个空
+			execute(mob);
 		}
 		return true;
 	}
