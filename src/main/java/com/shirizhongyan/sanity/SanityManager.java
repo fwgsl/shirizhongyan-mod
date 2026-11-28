@@ -1181,6 +1181,12 @@ public final class SanityManager {
 				}
 			}
 
+			// 灵视面板：每 0.5 秒刷一次。
+			// 不能挂在上面那个「每秒一次」的循环里——那会把刷新率压到两秒一格，看起来像没更新。
+			if (now % 10 == 0 && data.activeReverbs.contains("ling_shi")) {
+				ReverbEffects.lingShiHud(player);
+			}
+
 			// 同步客户端状态（每 20 tick = 1 秒，近似实时；列表变更点在操作处即时同步）
 			if (now % 20 == 0) {
 				syncState(player, data);

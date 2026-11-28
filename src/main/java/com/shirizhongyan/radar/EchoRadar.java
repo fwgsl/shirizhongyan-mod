@@ -21,11 +21,16 @@ import java.util.Comparator;
 import java.util.List;
 
 /**
- * 「残响显示屏」的扫描核心：以显示屏为中心，把半径 128 格内所有活着的生物
- * （含其他玩家，不含自己）连同它们身上的回响，一次性打包下发。
+ * 「残响显示屏」的扫描核心：以显示屏为中心，把半径 128 格内<b>此刻正在回响</b>的
+ * 生灵（含所有玩家，含站在屏幕前的自己）连同它们念的那句话，一次性打包下发。
  *
  * <p>和灵视的区别：灵视是 32 格、只给当事人自己看、靠发光描边；显示屏是固定的
  * 地标，128 格、看得更远更全，但要站到屏幕前面点一下才刷新——一次快照，不会持续跟踪。</p>
+ *
+ * <p><b>只列「正在回响」的</b>：一块屏幕报的是当下谁在响，不是一本花名册。
+ * 早先把所有「身上带残响」的活物都列出来，128 格内的鱼虾牛羊能把屏幕刷满，
+ * 玩家反而找不到真正在激荡的那几只。现在：玩家＝此刻开着回响（任一持续回响在生效），
+ * 生物＝回响正处在激荡窗口里（{@link MobReverbManager#isActive}）。</p>
  *
  * <p>回响不再是「嫁祸」这种名单，而是一句人话：
  * {@code 我听到了「嫁祸」的回响}；唯一例外是生生不息，那是被看见的，
@@ -45,9 +50,6 @@ public final class EchoRadar {
 
 	/** 一行：谁、多远、念的是哪句、是人是兽 */
 	private record Entry(LivingEntity entity, int dist, String phrase, boolean player) {
-		boolean heard() {
-			return !phrase.isEmpty();
-		}
 	}
 
 	public static void scan(ServerPlayer player, BlockPos pos) {
@@ -56,31 +58,32 @@ public final class EchoRadar {
 		ServerLevel level = player.serverLevel();
 		Vec3 center = Vec3.atCenterOf(pos);
 		AABB area = new AABB(center, center).inflate(RADIUS);
+		// 不再排除自己：玩家开着回响站在屏幕前，他也该出现在「正在回响」的名单上
 		List<LivingEntity> found = level.getEntitiesOfClass(LivingEntity.class, area,
-				e -> e != player && e.isAlive() && e.distanceToSqr(center) <= R2);
+				e -> e.isAlive() && e.distanceToSqr(center) <= R2);
 
-		// 先把每只生物「念的那句话」算出来，再排序、再统计——
-		// 玩家与生物的回响分别存在两处，所以不能只靠 MobReverbManager.hasReverb 来排。
-		List<Entry> rows = new ArrayList<>(found.size());
-		int withReverb = 0;
+		// 「在册」统计的是范围内所有活物，用来告诉玩家这屏扫了多大一片；
+		// 「正在回响」才是列出来的内容——两处不能混。
 		int players = 0;
 		for (LivingEntity e : found) {
-			boolean isPlayer = e instanceof ServerPlayer;
-			String phrase = phraseOf(e);
-			if (!phrase.isEmpty()) {
-				withReverb++;
-			}
-			if (isPlayer) {
+			if (e instanceof ServerPlayer) {
 				players++;
 			}
-			rows.add(new Entry(e, (int) Math.round(Math.sqrt(e.distanceToSqr(center))), phrase, isPlayer));
 		}
 
-		// 排序：念得出回响的在前 → 同档里玩家在生物前面 → 再按远近。
-		// 玩家是「人」，一条就够了，永远压在所有生物头上；生物可能有几十只。
+		List<Entry> rows = new ArrayList<>();
+		for (LivingEntity e : found) {
+			String phrase = phraseOf(e);
+			if (phrase.isEmpty()) {
+				continue; // 只是身上带响、此刻没在响的，不上屏
+			}
+			rows.add(new Entry(e, (int) Math.round(Math.sqrt(e.distanceToSqr(center))),
+					phrase, e instanceof ServerPlayer));
+		}
+
+		// 排序：玩家在生物前面 → 再按远近。
 		rows.sort(Comparator
-				.comparingInt((Entry r) -> r.heard() ? 0 : 1)
-				.thenComparingInt((Entry r) -> r.player() ? 0 : 1)
+				.comparingInt((Entry r) -> r.player() ? 0 : 1)
 				.thenComparingInt(Entry::dist));
 
 		StringBuilder sb = new StringBuilder();
@@ -104,20 +107,20 @@ public final class EchoRadar {
 		}
 
 		ServerPlayNetworking.send(player,
-				new EchoRadarDataPayload(sb.toString(), found.size(), withReverb, players, RADIUS));
+				new EchoRadarDataPayload(sb.toString(), found.size(), rows.size(), players, RADIUS));
 	}
 
-	/** 这只生物（或这位玩家）身上那些回响，用一句话念出来 */
+	/** 这只生物（或这位玩家）此刻正在回响什么；没在响就是空串 */
 	private static String phraseOf(LivingEntity e) {
 		if (e instanceof ServerPlayer sp) {
 			// 玩家的回响是「此刻正开着哪些」；不在任何回响里就是什么也听不到
 			return ReverbPhrase.of(SanityManager.peekActiveReverbs(sp));
 		}
-		String s = ReverbPhrase.of(MobReverbManager.orderedReverbs(e));
-		if (!s.isEmpty() && MobReverbManager.isActive(e)) {
-			s = s + " ✦"; // 正在激荡的那一刻
+		if (!MobReverbManager.isActive(e)) {
+			return ""; // 带响 ≠ 正在响
 		}
-		return s;
+		String s = ReverbPhrase.of(MobReverbManager.orderedReverbs(e));
+		return s.isEmpty() ? "" : s + " ✦";
 	}
 
 	/**

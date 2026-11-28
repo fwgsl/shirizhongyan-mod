@@ -391,6 +391,29 @@ public final class ReverbEffects {
 			player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 300, 0, false, false, false));
 		}
 
+		// 给还没掷过「天生是否带残响」的生物补掷一次——存档里的老怪是在这套机制之前生成的，
+		// 光靠 ENTITY_LOAD 可能早就错过了，于是玩家开了灵视却一只带残响的都找不到。
+		double r2 = 32.0 * 32.0;
+		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
+				AABB.ofSize(player.position(), 68, 68, 68),
+				e -> e != player && e.isAlive() && !(e instanceof ServerPlayer)
+						&& e.distanceToSqr(player) <= r2)) {
+			MobReverbManager.rollIfNeeded(e);
+		}
+	}
+
+	/**
+	 * 灵视面板：行动栏上那行「周围 N 只生灵，其中 M 只带着残响」。
+	 *
+	 * <p>独立成一个方法，是为了按 0.5 秒的节奏刷——原先它挤在「每秒一次的持续回响」里，
+	 * 又被 {@code tickCount % 40} 卡一道，数字实际两秒才动一下；刚给一只怪喂了回响、
+	 * 或者刚砍死一只，玩家要盯两秒才看到数字变，看起来就像根本没在更新。</p>
+	 *
+	 * <p>统计口径不变：32 格内、不含自己、不含其他玩家（玩家头上的回响另有名牌）。
+	 * 「带着残响」指身上有任何一种回响，不一定正在激荡——这行字是用来找猎物的。</p>
+	 */
+	public static void lingShiHud(ServerPlayer player) {
+		ServerLevel level = player.serverLevel();
 		double r2 = 32.0 * 32.0;
 		List<LivingEntity> mobs = level.getEntitiesOfClass(LivingEntity.class,
 				AABB.ofSize(player.position(), 68, 68, 68),
@@ -398,16 +421,13 @@ public final class ReverbEffects {
 						&& e.distanceToSqr(player) <= r2);
 		int with = 0;
 		for (LivingEntity e : mobs) {
-			MobReverbManager.rollIfNeeded(e);
 			if (MobReverbManager.hasReverb(e)) {
 				with++;
 			}
 		}
-		if (player.tickCount % 40 == 0) {
-			player.displayClientMessage(Component.literal(
-					"§b灵视 §8· §7周围 §f" + mobs.size() + " §7只生灵，其中 §b"
-							+ with + " §7只带着残响"), true);
-		}
+		player.displayClientMessage(Component.literal(
+				"§b灵视 §8· §7周围 §f" + mobs.size() + " §7只生灵，其中 §b"
+						+ with + " §7只带着残响"), true);
 	}
 
 	/**

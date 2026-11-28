@@ -189,12 +189,16 @@ public class MobReverbManager {
 	}
 
 	/**
-	 * 嫁接：把一种回响按进生物体内（回响之眼右键用）。
+	 * 把一种回响按进生物体内（回响之眼右键用）。
 	 *
-	 * <p>没有「层数」——一只怪每种回响只有一份，已经有的再喂无效。
-	 * 被按进回响的生物同时获得<b>嫁接能力</b>：此后它杀死任何生物，都会继承对方的全部回响。</p>
+	 * <p>没有「层数」——一只怪每种回响只有一份，已经有的再喂无效。</p>
 	 *
-	 * @return true 表示这次嫁接真的生效了（原来没有这种回响）
+	 * <p><b>只给回响，不给嫁接</b>：身上有响 ≠ 会夺响。想让一只野兽学会嫁接，
+	 * 只有两条路——喂它「嫁接之眼」，或者让它咬死一只已经会嫁接的生物。
+	 * 早先这里顺手 {@code grantGraftAbility}，结果玩家只是喂了一枚回响之眼，
+	 * 满草原的野兽全变成了会抢回响的猎手。</p>
+	 *
+	 * @return true 表示这次按入真的生效了（原来没有这种回响）
 	 */
 	public static boolean assignReverb(LivingEntity mob, String reverbId) {
 		ensureLoaded(mob);
@@ -204,7 +208,7 @@ public class MobReverbManager {
 		if (atReverbCap(mob)) {
 			return false;
 		}
-		attach(mob, reverbId, true);
+		attach(mob, reverbId);
 		return true;
 	}
 
@@ -230,25 +234,24 @@ public class MobReverbManager {
 	 * 天生携带：随机一种，立刻可用。
 	 *
 	 * <p><b>不给嫁接能力</b>——天生带响的野兽只是「身上有响」，它不会夺响。
-	 * 想让它会抢，得喂眼（{@link #assignReverb}）或让它咬死一只带嫁接的生物。</p>
+	 * 想让它会抢，得喂「嫁接之眼」或让它咬死一只带嫁接的生物。</p>
 	 */
 	private static void assignInnate(LivingEntity mob, String reverbId) {
-		attach(mob, reverbId, false);
+		attach(mob, reverbId);
 	}
 
-	private static void attach(LivingEntity mob, String reverbId, boolean graft) {
+	private static void attach(LivingEntity mob, String reverbId) {
 		UUID id = mob.getUUID();
 		ensureLoaded(mob);
 		REVERBS.computeIfAbsent(id, k -> new HashSet<>()).add(reverbId);
-		if (graft) {
-			grantGraftAbility(mob);
-		}
 		// 回响种类落进实体 NBT：服务器重启后靠它把内存表还原回来
 		mob.addTag("shz_mob_reverb_" + reverbId);
 		updateName(mob);
 		// 「开启回响的那一刻响一次」：远处那口钟只在它真正获得回响时响，
 		// 之后挨打触发效果不再反复敲钟（旧版每响一次就敲一下，场上一片钟声）
 		chimeAt(mob);
+		// 刚获得的这一刻就要让附近会咬人的东西「看见」它，别等 5 秒一轮的巡检
+		GraftHostility.wake(mob, 48.0);
 	}
 
 	/** 远处那口钟的回声：谁获得了回响，半径 128 格内的人都听得见 */
@@ -269,6 +272,8 @@ public class MobReverbManager {
 			mob.addTag(GRAFT_TAG);
 			// 身上还没有回响时，头顶会挂一行 §b[嫁接]——这是「它会继承」的唯一可见凭证
 			MobName.refresh(mob);
+			// 刚从「猎物」翻成「猎手」：立刻唤醒周围的索敌，别让它继续傻站着
+			GraftHostility.wake(mob, 48.0);
 		}
 	}
 
@@ -278,7 +283,7 @@ public class MobReverbManager {
 		return GRAFT_CAPABLE.contains(mob.getUUID());
 	}
 
-	/** 这只生物是否「带嫁接」：有嫁接能力，或身上有回响（有回响本身就是嫁接过的） */
+	/** 这只生物是否「带嫁接」：有嫁接能力，或身上有回响（有回响的东西都值得被惦记） */
 	public static boolean carriesGraft(LivingEntity mob) {
 		return isGraftCapable(mob) || hasReverb(mob);
 	}
@@ -949,6 +954,8 @@ public class MobReverbManager {
 		}
 		if (taken > 0) {
 			updateName(killer);
+			// 它现在身上有响了：周围的猎手该立刻闻到
+			GraftHostility.wake(killer, 48.0);
 		}
 		return taken;
 	}

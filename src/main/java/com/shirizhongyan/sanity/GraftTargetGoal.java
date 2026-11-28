@@ -55,6 +55,18 @@ public final class GraftTargetGoal extends TargetGoal {
 		this.setUnseenMemoryTicks(200);
 	}
 
+	/**
+	 * 附近刚有生物多了一种回响 / 刚学会嫁接：把冷却清零，让它下一 tick 就能挑。
+	 *
+	 * <p>刻意<b>不</b>去抢手里已有的目标：原版的 {@code NearestAttackableTargetGoal}
+	 * 一旦发现 target 不是自己的，会在 {@code stop()} 里无条件把它清成 null，
+	 * 于是两条 goal 每 tick 互相覆盖——表现成怪在原地一抽一抽、锁了又松。
+	 * 正在追玩家的怪就让它继续追，腾出手的（没有目标的那些）立刻扑上去。</p>
+	 */
+	public void poke() {
+		this.scanCooldown = 0;
+	}
+
 	/** 此刻是不是猎手：有嫁接能力就主动猎，没有就只当被猎的一方 */
 	private boolean hunterNow() {
 		return MobReverbManager.isGraftCapable(this.mob);

@@ -13,10 +13,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 「残响显示屏」的扫描结果：半径 128 格内的生物 / 玩家，以及它们带走了什么回响。
+ * 「残响显示屏」的扫描结果：半径 128 格内<b>此刻正在回响</b>的生物与玩家。
  *
- * <p>一行一位，带回响的排在前面。回响那一列念的是整句话——「我听到了「嫁祸」的回响」，
+ * <p>一行一位，玩家排在生物前面。回响那一列念的是整句话——「我听到了「嫁祸」的回响」，
  * 不是「嫁祸×1」；玩家身上的回响跟生物一样要念，靠名字的颜色区分（青蓝＝玩家）。</p>
+ *
+ * <p>屏上只出现「正在响」的：玩家＝开着回响，生物＝回响处在激荡窗口里。
+ * 带响但没在响的不上屏——那是花名册，不是这块屏要报的东西。标题里仍然给出
+ * 「在册 N 只」，那是本次扫描到的活物总数，只用来交代扫了多大一片。</p>
  */
 public class EchoRadarScreen extends Screen {
 	private static final int ROW_H = 13;
@@ -107,7 +111,7 @@ public class EchoRadarScreen extends Screen {
 
 		UiTheme.title(g, this.font, "残 响 · 显 示 屏", this.width / 2, py + 12);
 		String sub = "半径 " + radius + " 格 ｜ 在册 " + total + " 只（玩家 " + players + "）"
-				+ " ｜ 带残响 " + withReverb + " 只";
+				+ " ｜ 正在回响 " + withReverb + " 只";
 		UiTheme.subtitle(g, this.font, sub, this.width / 2, py + 26);
 
 		int top = listTop();
@@ -117,7 +121,7 @@ public class EchoRadarScreen extends Screen {
 		g.fill(px + 8, top, px + pw - 8, top + 1, 0x40D6A82C);
 
 		if (rows.isEmpty()) {
-			g.drawCenteredString(this.font, "此范围内没有活物", this.width / 2, top + 20, UiTheme.TEXT_DIM);
+			g.drawCenteredString(this.font, "此刻四下无声——没有谁正在回响", this.width / 2, top + 20, UiTheme.TEXT_DIM);
 		} else {
 			g.enableScissor(px + 8, top + 1, px + pw - 8, bottom);
 			int view = visibleRows();
