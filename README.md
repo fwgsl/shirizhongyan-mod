@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="docs/cover.png" alt="Echoes of the End" width="100%">
+<img src="docs/cover.png" alt="获得回响" width="100%">
 
-# 终焉回响 · Echoes of the End
+# 获得回响 · Echoes of the End
 
-A **psychological survival** mod for Minecraft **1.21.1** (Fabric), inspired by the Chinese web novel 《十日终焉》 (*Ten Days to the End*).
+A **survival** mod that turns up the difficulty — and the fun — for Minecraft **1.21.1** (Fabric), inspired by the Chinese web novel 《十日终焉》 (*Ten Days to the End*).
 
 34 Echoes · 40 Advancements · Single-player & multiplayer
 
@@ -14,9 +14,9 @@ A **psychological survival** mod for Minecraft **1.21.1** (Fabric), inspired by 
 
 ## What it is
 
-Not a power fantasy. This is **survival under a sanity meter**: every ability you gain is paid for, second by second, out of your own mind.
+A difficulty layer, not a power creep. Every ability here is **paid for out of your Sanity** — the harder you lean on Echoes, the less room you have to recover, and the harsher the rest of the game becomes.
 
-You carry a pool of **Sanity** (max 1000). Turning on an **Echo** grants a unique active skill, but every active Echo drains sanity as long as it runs. Sanity regenerates out of combat — barely at all while any Echo is still on. Drop low and the screen starts to rot. Drop below the floor and you die, taking every Echo with you.
+You carry a pool of **Sanity** (max 1000). Turning on an **Echo** grants a unique active skill, but every active Echo drains sanity for as long as it runs. Sanity regenerates out of combat — barely at all while one is still on. Push it too low and your vision distorts; push it past the floor and you die, taking every Echo with you.
 
 ## Core loop
 
@@ -33,14 +33,20 @@ Fabric Loader `0.19.5+`, Fabric API, Minecraft `1.21.1`. Drop the jar into `.min
 
 Optional: Patchouli, for the in-game guide.
 
+## Version note
+
+Renumbered in November 2026. The old `2.9.49` release corresponds to **v1.0**; the current release is **v2.0**.
+
+The mod was also renamed: **终焉回响 → 获得回响**. The internal mod id `shirizhongyan` and package names are unchanged, so existing worlds, configs and advancement progress keep working.
+
 ## License & attribution
 
 Released under **MIT**. Use it, modify it, redistribute it, ship it inside modpacks — **closed-source forks included**.
 
-The one condition: keep the author credit **「终焉回响 / Shirizhongyan」** and link back to this repository.
+The one condition: keep the author credit **"Shirizhongyan"** and link back to this repository.
 
 ---
 
 <div align="center">
-<sub>终焉回响 · Shirizhongyan</sub>
+<sub>获得回响 · Shirizhongyan</sub>
 </div>

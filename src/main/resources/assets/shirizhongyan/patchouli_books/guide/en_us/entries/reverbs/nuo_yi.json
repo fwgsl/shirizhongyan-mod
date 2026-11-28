@@ -6,7 +6,7 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "$(bold)挪移$(reset)　[40 / 5]（基础消耗 / 每秒消耗）\n$(br2)它不推、不拉、不伤——只是把「位置」这件事，从对方身上收了回来。$(br2)按 $(bold)C$(reset) 呼出技能轮盘，把鼠标悬浮到「挪移」扇区，再按 $(bold)Z$(reset) 标记准星所指的一只生物。"
+      "text": "$(bold)挪移$(reset)　开启扣 40 点理智，之后每秒扣 5 点\n$(br2)它不推、不拉、不伤——只是把「位置」这件事，从对方身上收了回来。$(br2)按 $(bold)C$(reset) 呼出技能轮盘，选中「挪移·标记」按 $(bold)Z$(reset)，点住准星所指的一只生物。"
     },
     {
       "type": "patchouli:text",

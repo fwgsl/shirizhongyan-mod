@@ -1,5 +1,5 @@
 {
-  "name": "终焉回响·残页",
+  "name": "获得回响·残页",
   "landing_text": "$(bold)理智$(reset)是行走于黑暗的代价，$(bold)回响$(reset)是母神赐予的耳语。\n$(br)这本残页记录了疯魔边缘的生存之道。$(br2)用 $(bold)书 + 回响之眼$(reset) 合成这本引导书。$(br)（需要安装 Patchouli 模组）",
   "version": 116,
   "model": "shirizhongyan:guide_book",

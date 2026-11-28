@@ -14,7 +14,7 @@
     },
     {
       "type": "patchouli:text",
-      "text": "$(bold)全知$(reset)$(br)完成终焉回响的$(bold)全部成就$(reset)。$(br2)它不奖励任何东西，只是把这棵树的最后一枚钉在枝头：你来过，而且走遍了。"
+      "text": "$(bold)全知$(reset)$(br)完成获得回响的$(bold)全部成就$(reset)。$(br2)它不奖励任何东西，只是把这棵树的最后一枚钉在枝头：你来过，而且走遍了。"
     },
     {
       "type": "patchouli:text",

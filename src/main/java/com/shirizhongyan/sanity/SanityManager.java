@@ -224,7 +224,7 @@ public final class SanityManager {
 			}
 		});
 
-		// 生物回响：被攻击时触发回响；嫁祸转移伤害、不灭锁血、离析卸装在此处理
+		// 生物回响：被攻击时触发回响；嫁祸转移伤害、不灭锁血、离析抹物抹命在此处理
 		ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) -> {
 			// 破万法：连举起的盾牌一并劈开。
 			// 这个事件注入在 hurt() 的「格挡判定」之前——在这里把盾拆掉，
@@ -271,7 +271,7 @@ public final class SanityManager {
 				// 触发回响（挨打时：所有不在冷却里的回响一起发动）
 				MobReverbManager.onMobAttacked(le, source.getEntity());
 			}
-			// 生物攻击时的特殊效果：离析卸装、爆燃标签
+			// 生物攻击时的特殊效果：离析抹物/秒杀、爆燃标签
 			if (source.getEntity() instanceof LivingEntity attacker && !(attacker instanceof ServerPlayer)
 					&& entity instanceof LivingEntity target) {
 				// 主动出手同样会启动回响（全量齐发，与挨打同一套）
@@ -283,15 +283,19 @@ public final class SanityManager {
 					target.invulnerableTime = 0;
 					target.hurt(attacker.damageSources().mobAttack(attacker), burst);
 				}
-				// 离析：25% 概率卸目标装备，或扣 3 心
-				if (MobReverbManager.isReverbActive(attacker, "li_xi") && attacker.getRandom().nextFloat() < 0.25f) {
-					var it = target.getArmorSlots().iterator();
-					boolean dropped = false;
-					while (it.hasNext()) {
-						var s = it.next();
-						if (!s.isEmpty()) { target.spawnAtLocation(s); dropped = true; break; }
+				// 离析（生物版）：2% 直接抹杀目标，10% 抹去对方一件装备或手持物。
+				// 只对生物生效——玩家的命和装备不吃这套。
+				if (target instanceof Mob victim && MobReverbManager.isReverbActive(attacker, "li_xi")) {
+					// 先抹物再抹命：秒杀成功的话，尸体上也不会留着那件已经被抹掉的东西
+					if (attacker.getRandom().nextFloat() < 0.10f) {
+						MobReverbManager.eraseOneItem(victim, attacker.getRandom());
 					}
-					if (!dropped) target.hurt(attacker.damageSources().mobAttack(attacker), 6.0f);
+					if (victim.isAlive() && attacker.getRandom().nextFloat() < 0.02f) {
+						// genericKill 不带攻击者实体：击杀归因为空，
+						// 所以死者身上的回响不会被任何人继承，凶手也不会因此开窍——
+						// 抹掉就是抹掉，不是「杀死」。
+						victim.hurt(victim.damageSources().genericKill(), Float.MAX_VALUE);
+					}
 				}
 				// 爆燃：给目标叠爆燃标签（生物没有轮盘，引信由回响结束 / 持有者死亡来点，
 				// 见 MobBaoRan）

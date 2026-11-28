@@ -29,7 +29,7 @@ import java.util.Map;
 
 /**
  * 物品注册：通用"回响之眼" + 每个回响一个专属眼球（{id}_eye）+ 花环。
- * 所有 mod 物品统一放入专属创造标签页「终焉回响」。
+ * 所有 mod 物品统一放入专属创造标签页「获得回响」。
  */
 public final class ModItems {
 	/** 通用回响之眼：击杀敌对生物概率掉落，吃下随机解锁一个未解锁回响 */
@@ -88,7 +88,7 @@ public final class ModItems {
 
 	private static final Map<String, Item> EYE_ITEMS = new HashMap<>();
 
-	/** 专属创造标签页「终焉回响」 */
+	/** 专属创造标签页「获得回响」 */
 	public static final CreativeModeTab TAB = FabricItemGroup.builder()
 			.icon(() -> new ItemStack(REVERB_EYE))
 			.title(Component.translatable("itemGroup.shirizhongyan"))

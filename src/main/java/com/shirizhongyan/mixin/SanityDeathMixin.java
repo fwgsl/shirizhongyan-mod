@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * 终焉回响：在 LivingEntity.die() 源头拦截死亡。
+ * 获得回响：在 LivingEntity.die() 源头拦截死亡。
  *
  * 背景：Avaritia 寰宇支配之剑走 "setHealth(0) -> 直接调用 die()" 路径，
  * 而 Fabric 的 ServerLivingEntityEvents.ALLOW_DEATH 只注入在 damage() 方法内，

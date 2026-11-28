@@ -8,7 +8,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -16,6 +18,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.levelgen.structure.Structure;
@@ -635,15 +638,47 @@ public class MobReverbManager {
 		}
 	}
 
-	/** 治愈（生物版）：只照看自己的族群——同类才吃得到 */
+	/**
+	 * 治愈（生物版）：<b>只照看野兽，不照看人</b>。
+	 *
+	 * <p>8 格内、玩家以外、且没有把自己当猎物的生物，一律生命恢复 II。
+	 * 玩家一口都吃不到——野兽身上那份回响，是它自己长出来的血肉本能，
+	 * 认的是「不咬我的活物」，不是「站在旁边的人」。玩家要回血，开自己的治愈。</p>
+	 */
 	private static void healAround(ServerLevel level, LivingEntity mob, double radius) {
-		// 8 格内：所有玩家 + 不把施法者当猎物的生物（牛羊这类非敌对生物也在内），
-		// 一律生命恢复 II。旧实现只治「同类型」的同伴，玩家一口都吃不到。
 		for (LivingEntity e : level.getEntitiesOfClass(LivingEntity.class,
 				mob.getBoundingBox().inflate(radius),
-				e -> e.isAlive() && e != mob && !(e instanceof Mob m && m.getTarget() == mob))) {
+				e -> e.isAlive() && e != mob
+						&& !(e instanceof Player)
+						&& !(e instanceof Mob m && m.getTarget() == mob))) {
 			e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 60, 1));
 		}
+	}
+
+	/**
+	 * 离析（生物版）：从目标身上<b>抹去一件东西</b>——护甲四格、主手、副手里随机挑一件，
+	 * 直接清空，<b>地上不会留下任何东西</b>。
+	 *
+	 * <p>和「卸下」是两回事：卸下是掉在地上还能捡回来，抹去是这件东西从此不存在。
+	 * 先把槽位清空再算数，所以不会出现「地上多一份、身上还穿着」的复制。</p>
+	 *
+	 * @return true 表示这次真的抹掉了一件（目标身上本来什么都没有就返回 false）
+	 */
+	public static boolean eraseOneItem(Mob mob, RandomSource random) {
+		EquipmentSlot[] pool = new EquipmentSlot[6];
+		int n = 0;
+		for (EquipmentSlot slot : EquipmentSlot.values()) {
+			boolean wanted = slot == EquipmentSlot.MAINHAND || slot == EquipmentSlot.OFFHAND
+					|| slot.getType() == EquipmentSlot.Type.HUMANOID_ARMOR;
+			if (wanted && !mob.getItemBySlot(slot).isEmpty()) {
+				pool[n++] = slot;
+			}
+		}
+		if (n == 0) {
+			return false;
+		}
+		mob.setItemSlot(pool[random.nextInt(n)], ItemStack.EMPTY);
+		return true;
 	}
 
 	/** 无垢（生物版）：清掉一个负面效果 */

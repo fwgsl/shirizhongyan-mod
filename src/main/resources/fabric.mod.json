@@ -2,10 +2,10 @@
 	"schemaVersion": 1,
 	"id": "shirizhongyan",
 	"version": "${version}",
-	"name": "终焉回响",
+	"name": "获得回响",
 	"description": "回响系统模组：理智与回响的博弈。I 键轮盘选择、O 键开关回响、L 键攫取眼球；击杀敌对生物掉落回响之眼，解锁 34 个持续回响。",
 	"authors": [
-		"终焉回响"
+		"Shirizhongyan"
 	],
 	"license": "MIT",
 	"icon": "assets/shirizhongyan/icon.png",

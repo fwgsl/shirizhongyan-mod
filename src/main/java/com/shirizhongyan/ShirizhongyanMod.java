@@ -26,7 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * 终焉回响（Shirizhongyan）—— 回响系统模组主入口。
+ * 获得回响（Shirizhongyan）—— 回响系统模组主入口。
  *
  * 玩法核心：理智系统 + 回响（8 瞬时 + 12 持续）+ 回响之眼（击杀敌对生物掉落）。
  *  - I 键：打开回响选择界面（回车选中）
@@ -77,7 +77,7 @@ public class ShirizhongyanMod implements ModInitializer {
 							.executes(ctx -> findBell(ctx.getSource(), true))));
 		});
 
-		LOGGER.info("终焉回响已启动——回响系统就绪。");
+		LOGGER.info("获得回响已启动——回响系统就绪。");
 	}
 
 	/** 生成带模组命名空间的资源路径，例如 shirizhongyan:reverb_eye */
