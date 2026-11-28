@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:mob_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:shuang_sheng_hua_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "继承"
+    },
+    "description": {
+      "text": "看到一只生物杀死带回响的生物并继承回响"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

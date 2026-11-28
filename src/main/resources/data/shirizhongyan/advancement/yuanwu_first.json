@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:bundle",
+      "count": 1
+    },
+    "title": {
+      "text": "空手"
+    },
+    "description": {
+      "text": "第一次开启「原物」，第 1 格的物品被替你收好。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "如何获得回响",
+  "icon": "shirizhongyan:reverb_eye",
+  "category": "shirizhongyan:basics",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "击杀敌对/中立生物概率掉落 $(bold)回响之眼$(reset)（约 10%，每只最多掉 2 个；有 1/20 概率不掉落）。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "右键回响之眼有 1/2 概率失败；成功则随机获得一枚专属回响之眼。食用专属眼即可解锁对应回响并默认开启。$(br2)已拥有回响时再吃其它眼：眼球不消耗（癫人、嫁接期间除外）。$(br2)$(bold)招灾之眼$(reset)不会掉落：使用任意其它专属眼时有 1% 概率不获得原回响，而是被「招灾」替换烙入轮盘。"
+    }
+  ]
+}

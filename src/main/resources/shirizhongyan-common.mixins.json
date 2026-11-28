@@ -1,0 +1,33 @@
+{
+	"required": true,
+	"package": "com.shirizhongyan.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"SanityDeathMixin",
+		"LivingEntityAccessor",
+		"ProjectileMixin",
+		"ExplosionMixin",
+		"FrozenDamageMixin",
+		"BellLimitMixin",
+		"WalkAnimationAccessor",
+		"PlayerDimensionsMixin",
+		"MorphStepMixin",
+		"MobTargetMixin",
+		"MobGoalAccessor",
+		"PuppetControlMixin",
+		"PuppetAiMixin",
+		"PuppetDriveMixin",
+		"PuppetServerAiMixin",
+		"PuppetGameModeMixin",
+		"PuppetTargetMixin",
+		"PuppetDamageTransferMixin",
+		"PuppetAnchorMixin",
+		"YuanWuDropMixin",
+		"PuppetLookControlMixin",
+		"PuppetMoveControlMixin",
+		"PuppetNavigationMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

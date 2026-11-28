@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:respawn_anchor",
+      "count": 1
+    },
+    "title": {
+      "text": "存款"
+    },
+    "description": {
+      "text": "第一次用「贮能」吸下一场爆炸，把它存成下一次攻击的弹药。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

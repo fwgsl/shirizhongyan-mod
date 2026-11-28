@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "fff",
+    "f f",
+    "fff"
+  ],
+  "key": {
+    "f": {
+      "tag": "minecraft:flowers"
+    }
+  },
+  "result": {
+    "id": "shirizhongyan:hua_huan",
+    "count": 1
+  }
+}

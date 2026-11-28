@@ -1,0 +1,23 @@
+{
+	"required": true,
+	"package": "com.shirizhongyan.client.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"MixinGui",
+		"SplashManagerMixin",
+		"PlayerMorphRenderMixin",
+		"PuppetInputMixin",
+		"PuppetRotationMixin",
+		"PuppetViewYawMixin",
+		"PuppetViewPitchMixin",
+		"PuppetLocalRotationMixin",
+		"PuppetHandRenderMixin",
+		"LingShiGlowMixin",
+		"LingShiNameTagMixin",
+		"LingShiRenderMixin",
+		"PlayerReverbNameMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

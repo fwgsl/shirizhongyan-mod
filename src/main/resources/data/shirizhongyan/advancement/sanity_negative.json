@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:sanity_100",
+  "display": {
+    "icon": {
+      "id": "minecraft:wither_rose",
+      "count": 1
+    },
+    "title": {
+      "text": "负数"
+    },
+    "description": {
+      "text": "理智第一次跌到 0 以下。疯狂已经贴在你耳边了。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

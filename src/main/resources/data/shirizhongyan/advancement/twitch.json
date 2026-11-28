@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:rebirth",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:dian_ren_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "抽搐之谜"
+    },
+    "description": {
+      "text": "生生不息复活的生物出现抽搐现象"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

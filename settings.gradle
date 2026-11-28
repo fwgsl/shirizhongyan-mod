@@ -1,0 +1,24 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'AliyunPublic'
+			url = 'https://maven.aliyun.com/repository/public'
+		}
+		maven {
+			name = 'AliyunCentral'
+			url = 'https://maven.aliyun.com/repository/central'
+		}
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		maven {
+			name = 'HuaweiCentral'
+			url = 'https://repo.huaweicloud.com/repository/maven/'
+		}
+		gradlePluginPortal()
+	}
+}
+
+// Should match your modid
+rootProject.name = 'shirizhongyan'

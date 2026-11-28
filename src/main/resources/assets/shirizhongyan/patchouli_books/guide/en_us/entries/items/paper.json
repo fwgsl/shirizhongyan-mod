@@ -1,0 +1,16 @@
+{
+  "name": "纸剑与纸皇冠",
+  "icon": "shirizhongyan:paper_sword",
+  "category": "shirizhongyan:items",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "巧物回响期间，手持 $(bold)16 张纸$(reset) 右键进入折纸界面：左侧纸皇冠、右侧纸剑，下方取消/确认；确认后消耗这 16 张纸，获得所选纸艺。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)纸剑$(reset)：数值与钻石剑一致，耐久 50。$(br)$(bold)纸皇冠$(reset)：装备头部，头顶上会多出一顶方形纸王冠——四面各一片平纸板，四角拼成直角，像方块那样方方正正；上沿每面挂三枚菱形纸尖（前后高、左右低），下沿压一道外翻折边。王冠整顶坐在头顶之上，不压住头、也不插进头部；持续获得村庄英雄 II。$(br2)纸的脆弱，恰是它的尊严。"
+    }
+  ]
+}

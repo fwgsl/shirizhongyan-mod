@@ -1,0 +1,20 @@
+{
+  "name": "生生不息",
+  "icon": "shirizhongyan:sheng_sheng_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)生生不息$(reset)　[45 / 4]（基础消耗 / 每秒消耗）\n$(br2)回响期间玩家死亡时，若理智 ≥ 50，自动扣 50 理智原地满血复活，并获得「附魔金苹果」全套效果（生命恢复 V、抗性提升、伤害吸收 IV）。$(br2)回响期间，玩家驯服的宠物（狼、猫、马等）死亡时自动复活。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)息种·播撒生息$(reset)\n$(br2)在 $(bold)C 技能轮盘$(reset) 悬浮「生生不息·息种」后按 $(bold)Z$(reset)，花 25 理智把一颗息种握在手里：$(bold)只有下一次攻击$(reset)命中生物，才给它上一层「不息」——头顶显示绿色「不息×N」字样，息种随即用尽。$(br2)$(bold)一次一颗$(reset)：播撒一层之后必须重新按下 Z 才能再来一层，连按几次也只是重新握一颗。10 秒内没打出去，息种自行作废、理智不退。$(br2)息种没有独立直触键，轮盘是唯一入口。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)不息·免死$(reset)\n$(br2)每一层「不息」可让目标$(bold)免死一次$(reset)：濒死时自动扣 1 层、回满血、获得附魔金苹果效果。层数耗尽后头顶红字消失，正常死亡。$(br2)$(br)$(italic)注：生生不息复活的生物可能会导致抽搐，但原因不明。$(reset)"
+    }
+  ]
+}

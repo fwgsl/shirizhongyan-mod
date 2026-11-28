@@ -1,0 +1,12 @@
+{
+  "name": "花环",
+  "icon": "shirizhongyan:hua_huan",
+  "category": "shirizhongyan:items",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "任意 $(bold)8 朵花$(reset) 合成花环，手持右键增加理智值。$(br2)在疯狂边缘，一朵花的香气也能拉你回来。"
+    }
+  ]
+}

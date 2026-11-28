@@ -1,0 +1,12 @@
+{
+  "name": "无垢",
+  "icon": "shirizhongyan:wu_gou_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)无垢$(reset)　[38 / 3]（基础消耗 / 每秒消耗）\n$(br2)$(bold)自身$(reset)：每秒清掉 1 个负面效果，每个 $(bold)4 点理智$(reset)。\n$(br2)$(bold)周围$(reset)：同时替 8 格内「没把你当攻击目标」的生物各清 1 个负面，每只 $(bold)2 点理智$(reset)，每秒最多 3 只。把你当猎物的不救——它身上的毒是它自己的事。\n$(br2)没有负面可清时不消耗、不广播——无垢只在污浊缠身时低语。"
+    }
+  ]
+}

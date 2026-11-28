@@ -1,0 +1,12 @@
+{
+  "name": "巨化",
+  "icon": "shirizhongyan:ju_hua_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 11,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)巨化$(reset)　[49 / 7]（基础消耗 / 每秒消耗）\n$(br2)体型巨大化：攻击范围 +5 格、伤害与移速大幅提升，受到的伤害降低。"
+    }
+  ]
+}

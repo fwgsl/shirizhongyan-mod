@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_activate",
+  "display": {
+    "icon": {
+      "id": "minecraft:fermented_spider_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "还剩多少"
+    },
+    "description": {
+      "text": "理智第一次降到 400 以下，画面开始出现杂音。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

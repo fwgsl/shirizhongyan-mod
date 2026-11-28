@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:tian_xing_jian_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "天行健，君子以自强不息"
+    },
+    "description": {
+      "text": "获得天行健回响"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

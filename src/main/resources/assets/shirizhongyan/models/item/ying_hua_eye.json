@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "shirizhongyan:item/ying_hua_eye"
+  }
+}

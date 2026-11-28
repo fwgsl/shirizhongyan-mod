@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple",
+      "count": 1
+    },
+    "title": {
+      "text": "一个白衣医者的思量……"
+    },
+    "description": {
+      "text": "用离析回响离析一只生物和一个方块"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

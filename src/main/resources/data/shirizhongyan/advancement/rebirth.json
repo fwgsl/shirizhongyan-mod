@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:sheng_sheng_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "我看到了「生生不息」的激荡！"
+    },
+    "description": {
+      "text": "生生不息回响期间死亡并成功复活"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

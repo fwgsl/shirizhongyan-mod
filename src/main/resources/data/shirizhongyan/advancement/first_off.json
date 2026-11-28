@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_activate",
+  "display": {
+    "icon": {
+      "id": "minecraft:barrier",
+      "count": 1
+    },
+    "title": {
+      "text": "关上那扇门"
+    },
+    "description": {
+      "text": "第一次主动关闭回响。理智见底时，关掉它比硬撑重要得多。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

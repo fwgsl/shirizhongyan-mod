@@ -1,0 +1,24 @@
+{
+  "name": "攫取规则",
+  "icon": "shirizhongyan:bu_mie_eye",
+  "category": "shirizhongyan:extract",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "需要回响轮盘中有回响才能攫取；默认可攫取 $(bold)2 次$(reset)（死亡重置；拥有嫁接时 = 2 + 已嫁接回响数；天行健每恢复一边失明 +1）。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)无嫁接$(reset)：攫取随机回响之眼（仅限轮盘中），扣 6 血，推进半盲/全盲（失明侧随机，一般无法恢复，天行健可逐渐恢复）。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)拥有嫁接$(reset)：随机攫取轮盘中的眼睛。$(br2)攫到非嫁接之眼：不扣血、不失明、不消耗次数，该回响自轮盘消散。$(br2)攫到嫁接之眼：正常扣血、失明并消耗次数。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "癫人临时获得的回响也可攫取，攫取后同步清除。"
+    }
+  ]
+}

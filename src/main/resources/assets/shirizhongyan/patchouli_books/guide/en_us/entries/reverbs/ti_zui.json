@@ -1,0 +1,16 @@
+{
+  "name": "替罪",
+  "icon": "shirizhongyan:ti_zui_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)替罪$(reset)　[30 / 4]（基础消耗 / 每秒消耗）\n$(br2)回响期间每秒自动将周围 16 格内所有敌对生物（僵尸、骷髅、苦力怕等）的仇恨强制拉到自己身上。$(br2)无论怪物原本在追谁——其他玩家、村民、你的宠物——都会转而攻击你。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)用途$(reset)\n$(br2)配合「招灾」使用：主动引怪、保护队友、拉仇恨当坦克。$(br2)与「嫁祸」相反——嫁祸是把你的仇恨甩给别人，替罪是把别人的仇恨全揽到自己身上。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:welcome",
+  "display": {
+    "icon": {
+      "id": "minecraft:ender_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "第一只眼睛"
+    },
+    "description": {
+      "text": "按 L 攫取眼球——代价是一半的视野。这是获得回响最直接的方式。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

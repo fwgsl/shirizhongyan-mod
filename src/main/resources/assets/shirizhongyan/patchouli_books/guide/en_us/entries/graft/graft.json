@@ -1,0 +1,20 @@
+{
+  "name": "嫁接规则",
+  "icon": "shirizhongyan:jia_jie_eye",
+  "category": "shirizhongyan:graft",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)嫁接优先级高于癫人$(reset)：嫁接与癫人同时开启时，吃眼球归嫁接。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "嫁接上限 4 个（含嫁接本身共 5 个）。$(br2)第 5 个（突破极限）：瞬间获得缓慢 X、黑暗 X，屏幕中心显示「你已彻底陷入疯魔」，字显示完后死亡，该第 5 个回响随死亡消散；之后右键无法继续获得。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "嫁接总数 ≥3（含嫁接本身）起，每多嫁接一个，癫狂侵蚀便深一分。$(br2)嫁接的回响永久烙入轮盘，关闭嫁接也不消散。"
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "name": "疯长",
+  "icon": "shirizhongyan:feng_zhang_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)疯长$(reset)　[19 / 3]（基础消耗 / 每秒消耗）\n$(br2)每秒按「离你由近到远」取周围最多 $(bold)10 只生物$(reset)，在它们脚下可生长的地面上各长出一株$(bold)矮草 / 蕨 / 甜浆果丛$(reset)（上方有依托时是藤蔓）。\n$(br2)站在这些植株上的生物每秒受 2 点伤害并减速。每长一棵额外消耗 1 点理智。\n$(br2)$(bold)它是「改造地形」，不是减速光环$(reset)：敌人绕开植株就不受影响——这一手决定的是在哪打，而不是谁被削弱。关闭回响时，长出来的东西会逐格收回。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)催生$(reset)\n$(br2)上述生长之外，每秒还会对以自身为中心的 3×3×3 范围施加一次骨粉效果：作物催熟、树苗催生、草块蔓延，不可催熟的方块自然跳过。\n$(br2)这部分不额外消耗理智。"
+    }
+  ]
+}

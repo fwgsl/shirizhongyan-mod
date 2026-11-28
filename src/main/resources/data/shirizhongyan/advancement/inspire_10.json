@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:graft_4",
+  "display": {
+    "icon": {
+      "id": "minecraft:experience_bottle",
+      "count": 1
+    },
+    "title": {
+      "text": "上限"
+    },
+    "description": {
+      "text": "累计吃下 10 枚激发之眼，把理智上限推到 1500。"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

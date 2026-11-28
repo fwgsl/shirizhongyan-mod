@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_skill",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_carrot",
+      "count": 1
+    },
+    "title": {
+      "text": "有趣的苹果"
+    },
+    "description": {
+      "text": "第一次吃下激发之眼"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

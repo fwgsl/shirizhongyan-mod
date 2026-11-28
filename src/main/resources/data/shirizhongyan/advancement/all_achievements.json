@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:all_reverbs",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star",
+      "count": 1
+    },
+    "title": {
+      "text": "全知"
+    },
+    "description": {
+      "text": "完成终焉回响的全部成就。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

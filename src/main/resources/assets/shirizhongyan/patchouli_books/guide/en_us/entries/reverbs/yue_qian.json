@@ -1,0 +1,24 @@
+{
+  "name": "跃迁",
+  "icon": "shirizhongyan:yue_qian_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 24,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)跃迁$(reset)　[38 / 4]$(br2)像传送石碑一样留下刻点，再从中选一处穿行过去。$(br2)轮盘「刻点」记下当前位置，最多 6 个；$(bold)已满 6 个时不再自动顶掉最旧的，而是打开替换界面，由你点选要覆盖的那一处$(reset)。「传送」打开刻点界面，点中即传送自己。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)命名$(reset)$(br2)记下刻点后会弹出$(bold)命名界面$(reset)，输入框预填「刻点 N」，回车确认、取消或 ESC 跳过（等于用默认名）。$(br2)刻点列表每行右侧的$(bold)「改」$(reset)按钮可以随时改名，取消会退回列表。$(br2)名字最多 16 字，取空即恢复默认名；只存在内存里。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)送离$(reset)$(br2)轮盘「送离」选中准星所指的一只生物，再打开刻点界面；点中哪一处，那只生物就被传到哪一处，玩家自己不动。$(br2)挂起 30 秒后失效，目标死亡或消失同样作废。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "真正发生位移才扣 15 点理智并进入 3 秒冷却，可跨维度。$(br2)$(bold)目标本来就在该刻点上时不消耗理智、不进冷却。$(reset)$(br2)刻点只存在内存：回响结束、死亡或退出世界即消散。"
+    }
+  ]
+}

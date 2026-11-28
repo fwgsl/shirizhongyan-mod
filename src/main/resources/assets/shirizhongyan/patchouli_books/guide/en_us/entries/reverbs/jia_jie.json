@@ -1,0 +1,16 @@
+{
+  "name": "嫁接",
+  "icon": "shirizhongyan:jia_jie_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 16,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)嫁接$(reset)　[45 / 5]（基础消耗 / 每秒消耗）\n$(br2)开启后吃下其它回响之眼，可将其嫁接进回响轮盘（最多嫁接 4 个，含嫁接本身共 5 个）。$(br2)嫁接的回响不自动触发：按 I 选中后按 O 开启/结束。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "嫁接总数 ≥3（含嫁接本身）起，每多嫁接一个，癫狂侵蚀便深一分。$(br2)嫁接的回响永久烙入轮盘，关闭嫁接也不消散。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:crazy_edge",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:reverb_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "全集"
+    },
+    "description": {
+      "text": "集齐模组里的全部回响，轮盘再无空缺。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:graft_first",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:jia_jie_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "嫁接之术"
+    },
+    "description": {
+      "text": "嫁接 4 个眼睛填满回响轮盘"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "激发之眼",
+  "icon": "shirizhongyan:ji_fa_eye",
+  "category": "shirizhongyan:items",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "右键食用：理智上限 +50（本世最多 10 次，死亡重置），并恢复 50 理智。$(br2)理智上限最高可达 $(bold)1500$(reset)。"
+    }
+  ]
+}

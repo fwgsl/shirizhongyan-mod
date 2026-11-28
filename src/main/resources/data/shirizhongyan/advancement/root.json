@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "id": "minecraft:echo_shard",
+      "count": 1
+    },
+    "title": {
+      "text": "终焉回响"
+    },
+    "description": {
+      "text": "理智与回响的博弈"
+    },
+    "background": "shirizhongyan:textures/gui/advancement_bg.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

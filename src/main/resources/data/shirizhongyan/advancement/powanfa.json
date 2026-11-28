@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:po_wan_fa_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "不许出老千！"
+    },
+    "description": {
+      "text": "获得破万法回响"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

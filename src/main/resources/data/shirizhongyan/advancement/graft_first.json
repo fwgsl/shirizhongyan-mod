@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:oak_sapling",
+      "count": 1
+    },
+    "title": {
+      "text": "嫁接"
+    },
+    "description": {
+      "text": "第一次把回响嫁接进轮盘：开启嫁接后吃下专属眼球，枝桠会替你记住它。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "name": "按键操作",
+  "icon": "minecraft:book",
+  "category": "shirizhongyan:basics",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)P$(reset)：打开 / 关闭回响轮盘（轮盘内可上下滑动选择，回车确认；ESC 也可关闭）。$(br)$(bold)O$(reset)：开启 / 关闭轮盘中选择的回响。$(br2)$(bold)C$(reset)：按一下呼出 / 收起$(bold)技能轮盘$(reset)。$(bold)Z$(reset)：确认释放技能轮盘当前选中的技能，$(bold)轮盘随即自动收起$(reset)；单击扇区等同于「选中 + 确认」。$(br)详见「技能轮盘」一页。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)L$(reset)：攫取眼球（需回响轮盘中有回响）——$(bold)唯一保留直触键的技能$(reset)，也是轮盘里唯一始终显示的通用扇区。$(br2)$(bold)全部回响专属主动技能都只在技能轮盘里$(reset)：爆燃（燃印 / 引爆 / 断指）、离析·崩解、巧物·工作台、生生不息·息种、挪移·标记、贮能·释放、跃迁·刻点 / 传送 / 送离。而且$(bold)只有对应回响正在生效时，这些扇区才会出现$(reset)；回响一关，扇区立即消失。原先的 $(bold)R / H / I / M$(reset) 四个直触键及其设置项已一并移除，它们共用同一个 $(bold)Z$(reset)。$(br2)轮盘收起后再按 $(bold)Z$(reset) 会$(bold)重复释放上次确认的技能$(reset)；若该技能当前已不可见，Z 不做任何事。$(br)$(bold)F9$(reset)：重置所有快捷键设置。$(br2)理智条下方实时显示当前各快捷键，设置更改后立即更新。"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "起步四章",
+  "icon": "minecraft:ender_eye",
+  "category": "shirizhongyan:advancements",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)第一只眼睛$(reset)$(br)第一次按 $(bold)L$(reset) 攫取眼球。代价是一半的视野——但从这一刻起，你有回响可以用了。$(br2)$(bold)它在耳边说话$(reset)$(br)第一次开启一个回响（轮盘选中后按 $(bold)O$(reset)）。记住：回响是$(bold)持续的$(reset)，每秒都在吃你的理智。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)关上那扇门$(reset)$(br)第一次主动关闭回响。理智见底时，关掉它比硬撑重要得多。$(br2)$(bold)手势$(reset)$(br)按 $(bold)C$(reset) 打开技能轮盘，悬浮选中一个技能后按 $(bold)Z$(reset) 释放。回响的主动技能全在这里，没有快捷键。$(br2)$(bold)有趣的苹果$(reset)$(br)第一次吃下激发之眼，把理智上限往上推一截。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)还剩多少$(reset)$(br)理智第一次降到 $(bold)400$(reset) 以下，画面开始出现杂音。$(br2)$(bold)红线$(reset)$(br)理智第一次降到 $(bold)100$(reset) 以下——从这一刻起，你无法再开启新的回响。$(br2)$(bold)负数$(reset)$(br)理智第一次跌到 $(bold)0$(reset) 以下。疯狂已经贴在你耳边了。$(br2)$(bold)崩塌$(reset)（隐藏）$(br)理智跌到 $(bold)-50$(reset)，意识被彻底撕碎，回响尽数剥落。$(br2)$(bold)理智尚存$(reset)$(br)从负数再爬回 100 以上。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这四章不用刻意去刷：只要正常玩下去，它们会一枚接一枚自己亮起。$(br2)真正需要留意的只有一条——$(bold)理智低于 100 就开不了新回响$(reset)，低于 $(bold)-50$(reset) 则会直接崩塌。关掉正在生效的回响，是最好的自救。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "命定偶遇",
+  "icon": "minecraft:golden_carrot",
+  "category": "shirizhongyan:advancements",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)有趣的苹果$(reset)$(br)第一次吃下激发之眼。$(br2)$(bold)一个白衣医者的思量……$(reset)$(br)用离析回响分别崩解一个方块、抹除一只生物。两件都做过，顺序不限，印记才会亮。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)我叫张丽娟……$(reset)$(br)获得巧物回响。$(br2)$(bold)不许出老千！$(reset)$(br)获得破万法回响。$(br2)$(bold)天行健，君子以自强不息$(reset)$(br)获得天行健回响。$(br2)$(bold)我……害怕……$(reset)$(br)获得招灾回响。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "这四枚不挑方式：正常解锁、嫁接进轮盘、癫人临时赋予，都算数。$(br2)而$(bold)招灾$(reset)多半不是求来的——你在吃下任何一枚眼时，它有 $(bold)1%$(reset) 的可能自己挣脱出来。"
+    }
+  ]
+}

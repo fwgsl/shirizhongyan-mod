@@ -1,0 +1,16 @@
+{
+  "name": "癫人规则",
+  "icon": "shirizhongyan:dian_ren_eye",
+  "category": "shirizhongyan:graft",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "癫人开启期间吃专属眼：已解锁的回响进 $(bold)叠加池$(reset)，未解锁的为 $(bold)临时回响$(reset)；癫人关闭/死亡时临时回响全部从轮盘消散。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "癫人叠加池与临时池合计第 5 个时同样触发疯魔代价（缓慢 X + 黑暗 X + 疯魔大字 → 字显示完后死亡，回响消散）。$(br2)癫人开启期间，O 键判定开关「癫人」本身，叠加回响随癫人一并关闭。"
+    }
+  ]
+}

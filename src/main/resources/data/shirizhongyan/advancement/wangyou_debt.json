@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock",
+      "count": 1
+    },
+    "title": {
+      "text": "负债"
+    },
+    "description": {
+      "text": "「忘忧」替你挡下的伤害累计满 50，账单一并兑现。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

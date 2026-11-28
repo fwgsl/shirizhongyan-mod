@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "ABA",
+    "CDE",
+    "ABG"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:iron_block"
+    },
+    "B": {
+      "item": "minecraft:redstone_block"
+    },
+    "C": {
+      "item": "minecraft:red_concrete_powder"
+    },
+    "D": {
+      "item": "minecraft:glowstone"
+    },
+    "E": {
+      "item": "minecraft:blue_concrete_powder"
+    },
+    "G": {
+      "item": "minecraft:green_concrete_powder"
+    }
+  },
+  "result": {
+    "id": "shirizhongyan:echo_display",
+    "count": 1
+  }
+}

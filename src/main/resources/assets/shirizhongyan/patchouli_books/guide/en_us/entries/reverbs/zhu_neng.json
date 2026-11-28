@@ -1,0 +1,20 @@
+{
+  "name": "贮能",
+  "icon": "shirizhongyan:zhu_neng_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 23,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)贮能$(reset)　[40 / 5]$(br2)回响期间受到的伤害，一半被吸收蓄入能量槽，另一半照常承受。$(br2)$(bold)单次伤害达到 40 点时无法吸收$(reset)——这一击不蓄能，也不额外处罚，原原本本打在你身上，护甲、抗性、不灭等减伤与保命照旧生效。$(br2)能量槽上限 200 点。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)吸收爆炸$(reset)$(br2)以你为中心 $(bold)5×5$(reset) 范围内出现 $(bold)TNT 爆炸或爆燃爆炸$(reset) 时，整场爆炸被吸收：$(bold)不造成任何爆炸效果、不伤实体、不破坏方块$(reset)，并按爆炸威力折算成储能（标准 TNT 约 32 点）。$(br2)其它爆炸（苦力怕、末影水晶等）不受影响。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)释放$(reset)$(br2)在 C 技能轮盘选「贮能·释放」按 Z：把储能的 50% 装进下一次攻击，储能归零，10 秒内命中生物即打出这份额外伤害。$(br2)$(bold)只有吸收过爆炸$(reset)，这次攻击才会附带一次标准 TNT 效果；$(bold)不破坏方块$(reset)。储能多少只决定额外伤害，不再决定有没有爆炸。$(br2)死亡、破除、回响结束、装填或装填超时，能量与爆炸资格一起归零。$(br2)只造成伤害，不给目标附加状态效果。"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+# ---------- Gradle / 构建产物 ----------
+.gradle/
+.gradle-home/
+gradle-dist/
+build/
+out/
+classes/
+
+# ---------- 构建日志与调试输出 ----------
+*.log
+build-*.txt
+build*.txt
+cp-dump.txt
+
+# ---------- 本地工具链与安装包（体积大，不入库）----------
+tools/
+*.exe
+*.msi
+
+# ---------- 本地临时目录与一次性脚本 ----------
+tmp/
+run/
+_backup_splash/
+_removed_*/
+local-repo.init.gradle
+print-cp.init.gradle
+screenshot-*.png
+理智值特效总览.html
+
+# ---------- IDE / 编辑器 ----------
+.idea/
+*.iml
+*.ipr
+*.iws
+.settings/
+.vscode/
+bin/
+.classpath
+.project
+*.launch
+
+# ---------- 系统 ----------
+*.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Java ----------
+hs_err_*.log
+replay_*.log
+*.hprof
+*.jfr

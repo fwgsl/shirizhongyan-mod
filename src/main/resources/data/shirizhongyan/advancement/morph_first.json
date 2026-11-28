@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:zombie_head",
+      "count": 1
+    },
+    "title": {
+      "text": "我不做人了"
+    },
+    "description": {
+      "text": "第一次用「化形」把自己变成准星所指的生物。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

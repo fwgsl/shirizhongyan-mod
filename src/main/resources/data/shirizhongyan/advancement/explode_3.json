@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:bao_ran_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "爆燃！引爆！"
+    },
+    "description": {
+      "text": "用 H 键一次引爆 3 个以上带爆燃标签的生物"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

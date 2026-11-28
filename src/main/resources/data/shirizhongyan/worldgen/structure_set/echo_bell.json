@@ -1,0 +1,15 @@
+{
+	"structures": [
+		{
+			"structure": "shirizhongyan:echo_bell",
+			"weight": 1
+		}
+	],
+	"placement": {
+		"type": "minecraft:random_spread",
+		"spacing": 540,
+		"separation": 440,
+		"salt": 20261114,
+		"spread_type": "linear"
+	}
+}

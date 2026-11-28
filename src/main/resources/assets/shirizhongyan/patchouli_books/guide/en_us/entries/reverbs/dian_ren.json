@@ -1,0 +1,12 @@
+{
+  "name": "癫人",
+  "icon": "shirizhongyan:dian_ren_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 13,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)癫人$(reset)　[56 / 7]（基础消耗 / 每秒消耗）\n$(br2)开启后，吃下回响之眼可将回响纳入叠加池（上限 5 个）；自身成为怪物最高仇恨目标。$(br2)关闭/死亡后，癫人期间获得的临时回响全部从轮盘消散。"
+    }
+  ]
+}

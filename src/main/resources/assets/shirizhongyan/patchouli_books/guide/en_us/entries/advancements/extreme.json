@@ -1,0 +1,24 @@
+{
+  "name": "疯狂的尽头",
+  "icon": "shirizhongyan:po_wan_fa_eye",
+  "category": "shirizhongyan:advancements",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)爆燃！引爆！$(reset)$(br)一次从 $(bold)C 技能轮盘$(reset) 释放出「引爆」，同时炸掉 $(bold)3$(reset) 个以上带爆燃标签的生物。$(br2)$(bold)嫁接之术$(reset)$(br)把 4 个眼睛嫁接进轮盘。嫁接槽共 4 格，填满即得。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)疯癫边缘$(reset)$(br)同时开启 $(bold)5$(reset) 个回响。$(br2)轮盘同时生效的上限就是 5：4 格嫁接槽，再加 1 个本命回响。撑满的那一刻，母神也在看着你。$(br2)$(bold)全集$(reset)$(br)凑齐模组里的$(bold)全部回响$(reset)，轮盘再无空缺——癫人临时塞进轮盘的不算。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)全知$(reset)$(br)完成终焉回响的$(bold)全部成就$(reset)。$(br2)它不奖励任何东西，只是把这棵树的最后一枚钉在枝头：你来过，而且走遍了。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)我看到了「生生不息」的激荡！$(reset)$(br)在生生不息回响期间死亡，又活过来。$(br2)$(bold)抽搐之谜$(reset)$(br)你注入过「不息」层数的生物死后重新站起时，四肢会抽一下。或者——你带着生生不息时，你驯服的宠物被自动复活。"
+    }
+  ]
+}

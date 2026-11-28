@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:mob_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:zombie_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "text": "军团"
+    },
+    "description": {
+      "text": "累计给 5 只不同生物注入回响"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

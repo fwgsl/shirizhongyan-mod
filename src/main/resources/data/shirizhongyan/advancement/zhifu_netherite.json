@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_ingot",
+      "count": 1
+    },
+    "title": {
+      "text": "富可敌国"
+    },
+    "description": {
+      "text": "开着「致富」凝出一块下界合金锭。"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

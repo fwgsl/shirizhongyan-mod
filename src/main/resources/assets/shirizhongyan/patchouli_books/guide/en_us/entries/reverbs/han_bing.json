@@ -1,0 +1,12 @@
+{
+  "name": "寒冰",
+  "icon": "shirizhongyan:han_bing_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)寒冰$(reset)　[26 / 4]（基础消耗 / 每秒消耗）\n$(br2)每秒对半径 $(bold)16 格$(reset)内生物，每只 1/4 概率施加$(bold)冻结$(reset)（原版冻结机制）：冻实之后移速大减，并周期性受到冻结伤害。每只额外消耗 2 点理智。\n$(br2)$(bold)冻脆$(reset)：被你冻实的目标，挨你的近战伤害 +25%。\n$(br2)它是「真冻上」，不是减速——和缓慢是两条完全独立的链，不会互相覆盖。"
+    }
+  ]
+}

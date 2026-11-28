@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_reverb",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:qiao_wu_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "我叫张丽娟……"
+    },
+    "description": {
+      "text": "获得巧物回响"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

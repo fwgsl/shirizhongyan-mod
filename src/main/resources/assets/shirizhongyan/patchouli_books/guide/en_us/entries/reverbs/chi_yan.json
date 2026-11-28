@@ -1,0 +1,16 @@
+{
+  "name": "赤炎",
+  "icon": "shirizhongyan:chi_yan_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 27,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)赤炎$(reset)　[34 / 4]$(br2)回响期间$(bold)自身一直燃烧$(reset)，并每秒承受 1 点无视护甲的自伤（不灭、忘忧这类减免照常生效）。$(br2)周围 6 格内的生物不断被点燃；脚下 3×3×3 范围内的空气每秒有 35% 概率窜出火苗，只落在能支住火的位置。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)代价$(reset)$(br2)火焰不认主人：可燃方块会被点着，木质建筑与农田尤其危险；在水里或雨中火苗生不起来，但自身自伤照旧。$(br2)结束回响只停两件事：$(bold)周围不再继续窜火$(reset)、$(bold)每秒 1 点自伤停止$(reset)。已经点着的火、以及你身上正在烧的火都不会被额外熄灭——交给世界自己烧完。"
+    }
+  ]
+}

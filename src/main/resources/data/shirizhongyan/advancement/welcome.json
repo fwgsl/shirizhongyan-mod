@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:root",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell",
+      "count": 1
+    },
+    "title": {
+      "text": "欢迎来到新世界……"
+    },
+    "description": {
+      "text": "第一次进入装有终焉回响 mod 的世界"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

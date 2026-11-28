@@ -1,0 +1,12 @@
+{
+  "name": "治愈",
+  "icon": "shirizhongyan:zhi_yu_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 28,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)治愈$(reset)　[34 / 4]（基础消耗 / 每秒消耗）\\n$(br2)回响期间$(bold)一直生效$(reset)——周围 8 格内「不把你当作攻击目标」的生物持续获得 $(bold)生命恢复 III$(reset)，正在追你的怪不在照料之列。$(br2)同时$(bold)每秒$(reset)净化一格自身阴翳：双盲 → 单盲 → 重见光明；眼睛复原后，改为每秒 $(bold)回退 1 次已用的攫取次数$(reset)，黑暗中重新多出机会。"
+    }
+  ]
+}

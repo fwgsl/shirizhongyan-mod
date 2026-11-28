@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_sacrifice",
+  "display": {
+    "icon": {
+      "id": "shirizhongyan:reverb_eye",
+      "count": 1
+    },
+    "title": {
+      "text": "它在耳边说话"
+    },
+    "description": {
+      "text": "第一次开启一个回响。回响是持续的，每秒都在吃你的理智。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

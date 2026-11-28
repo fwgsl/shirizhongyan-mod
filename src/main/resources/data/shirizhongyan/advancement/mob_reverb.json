@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:welcome",
+  "display": {
+    "icon": {
+      "id": "minecraft:slime_spawn_egg",
+      "count": 1
+    },
+    "title": {
+      "text": "回响主人"
+    },
+    "description": {
+      "text": "用回响之眼给第一只生物注入回响"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

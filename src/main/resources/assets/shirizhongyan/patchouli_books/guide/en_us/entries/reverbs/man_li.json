@@ -1,0 +1,12 @@
+{
+  "name": "蛮力",
+  "icon": "shirizhongyan:man_li_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 15,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)蛮力$(reset)　[30 / 4]（基础消耗 / 每秒消耗）\n$(br2)力量 VII 增伤、击退大幅提升。$(br2)以蛮力碾碎一切，代价是你的理智与体面。"
+    }
+  ]
+}

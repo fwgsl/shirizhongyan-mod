@@ -1,0 +1,23 @@
+{
+  "parent": "shirizhongyan:first_activate",
+  "display": {
+    "icon": {
+      "id": "minecraft:compass",
+      "count": 1
+    },
+    "title": {
+      "text": "手势"
+    },
+    "description": {
+      "text": "按 C 打开技能轮盘，悬浮选中一个技能后按 Z 释放。"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "impossible": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

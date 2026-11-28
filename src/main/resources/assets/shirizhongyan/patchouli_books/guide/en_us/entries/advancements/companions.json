@@ -1,0 +1,16 @@
+{
+  "name": "与造物同行",
+  "icon": "minecraft:slime_spawn_egg",
+  "category": "shirizhongyan:advancements",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)回响主人$(reset)$(br)用回响之眼给第一只生物注入回响。$(br2)$(bold)军团$(reset)$(br)累计给 $(bold)5 只不同生物$(reset) 注入回响。同一只反复注入只算一只，也不限时间——慢慢攒，它会等的。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)继承$(reset)$(br)看到一只生物杀死带回响的生物，并把那份回响继承下来。$(br2)只要死者在 $(bold)32 格$(reset) 以内，你就「目击」了；若凶手是你驯服的生物，即使你不在场，印记也会记在你名下。"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "挪移",
+  "icon": "shirizhongyan:nuo_yi_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 22,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)挪移$(reset)　[40 / 5]（基础消耗 / 每秒消耗）\n$(br2)它不推、不拉、不伤——只是把「位置」这件事，从对方身上收了回来。$(br2)按 $(bold)C$(reset) 呼出技能轮盘，把鼠标悬浮到「挪移」扇区，再按 $(bold)Z$(reset) 标记准星所指的一只生物。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)随着准星走$(reset)$(br2)标记之后，每一刻它都会被牵引到$(bold)准星所指的位置$(reset)，并始终与你保持 $(bold)6 格$(reset) 的固定距离。你抬头，它便升起；你转身，它便绕到另一侧。$(br2)视线被墙挡住时，它会停在你与墙之间，不会硬塞进方块里。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)松手$(reset)$(br2)再次使用「标记」即松开。目标死亡、离你超过 32 格、跨了维度、你死、回响被破除或平息，牵引都会自动断开。$(br2)它只挪位置，不改写生物的心智：标记期间会压住它的寻路与仇恨，松开后一切照旧。$(br2)$(bold)玩家不可被标记$(reset)——母神不许你这样摆布另一个人。"
+    }
+  ]
+}

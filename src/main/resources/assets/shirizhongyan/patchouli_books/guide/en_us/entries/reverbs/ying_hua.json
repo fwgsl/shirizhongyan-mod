@@ -1,0 +1,12 @@
+{
+  "name": "硬化",
+  "icon": "shirizhongyan:ying_hua_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 14,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)硬化$(reset)　[26 / 4]（基础消耗 / 每秒消耗）\n$(br2)回响期间获得额外 $(bold)10 点护甲值$(reset)（半条护甲）；抗性提升 III，理智越低抗性越高（最高 V）。"
+    }
+  ]
+}

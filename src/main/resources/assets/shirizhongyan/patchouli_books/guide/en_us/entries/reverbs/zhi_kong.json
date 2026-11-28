@@ -1,0 +1,16 @@
+{
+  "name": "滞空",
+  "icon": "shirizhongyan:zhi_kong_eye",
+  "category": "shirizhongyan:reverbs",
+  "sortnum": 25,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "$(bold)滞空$(reset)　[42 / 4]$(br2)回响期间获得$(bold)创造模式式飞行$(reset)：双击空格起飞，空中可任意悬停、上升下降，不再受重力束缚。$(br2)能力每秒兜底补一次，死亡复活、换维度或别的模组清掉能力后立刻恢复。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "回响结束、被破除或玩家死亡后收回飞行；创造 / 观察者模式不受影响。$(br2)$(bold)注意$(reset)：在半空中结束回响会直接向下坠落，落地前请自己找好落点。$(br2)按既定口径，$(bold)不提供「把飞行借给他人」$(reset)的效果。"
+    }
+  ]
+}

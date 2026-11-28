@@ -1,0 +1,12 @@
+{
+  "name": "删除回响",
+  "icon": "minecraft:totem_of_undying",
+  "category": "shirizhongyan:items",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "回响轮盘内设有 $(bold)删除按钮$(reset)：消耗 1 个不死图腾，删除轮盘内所有回响，屏幕显示「你已获得新生……」并关闭选择界面。$(br2)删除回响同时解除破万法封印。"
+    }
+  ]
+}
