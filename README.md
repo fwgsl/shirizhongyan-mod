@@ -2,7 +2,7 @@
 
 <img src="docs/cover.png" alt="获得回响" width="100%">
 
-# 获得回响 · Echoes of the End
+# 获得回响 · Echoes Gained
 
 A **survival** mod that turns up the difficulty — and the fun — for Minecraft **1.21.1** (Fabric), inspired by the Chinese web novel 《十日终焉》 (*Ten Days to the End*).
 
